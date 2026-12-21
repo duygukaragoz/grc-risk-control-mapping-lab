@@ -46,7 +46,7 @@ The validator confirms that:
 - every control that is `implemented` or `partial` has evidence, and each evidence file exists in the lab repo it names;
 - every risk points at real controls and every control is used by a risk.
 
-I also broke the data on purpose (a wrong score, a missing evidence file) and confirmed the validator reports both. By default it looks for the lab repos in `~/Desktop`; pass `--labs-root` for another folder, or `--skip-evidence` to check only the data.
+I also broke the data on purpose (a wrong score, a missing evidence file) and confirmed the validator reports both. By default it looks for the lab repos in the folder next to this repo (the parent directory); pass `--labs-root` for another folder, or `--skip-evidence` to check only the data.
 
 ## Limits you should know about
 

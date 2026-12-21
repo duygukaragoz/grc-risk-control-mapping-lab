@@ -15,7 +15,7 @@ def ids(name): return {l.strip() for l in open(os.path.join(ROOT, "reference", n
 def rating(score): return "Low" if score <= 4 else "Medium" if score <= 9 else "High" if score <= 16 else "Critical"
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--labs-root", default=os.path.expanduser("~/Desktop"))
+    ap.add_argument("--labs-root", default=os.path.dirname(ROOT))
     ap.add_argument("--skip-evidence", action="store_true")
     a = ap.parse_args()
     errors = []
