@@ -1,0 +1,21 @@
+id,control,lab,csf,iso,status,evidence,notes
+C01,"Default-deny firewall zones (users, servers, DMZ, branch)",network,PR.IR-01,8.20;8.22,implemented,ebgp-nftables-network-lab:configs/fw/rules.nft;ebgp-nftables-network-lab:tests/policy-test.sh,15 allow and deny cases tested; a deliberately added rule was caught
+C02,BGP prefix-list route-maps on announce and accept,network,PR.IR-01,8.20,implemented,ebgp-nftables-network-lab:configs/r-hq/frr.conf;ebgp-nftables-network-lab:configs/r-br/frr.conf;ebgp-nftables-network-lab:tests/bgp-test.sh,Hijack and default-route leak tested with and without the filter
+C03,Brute-force lockout after 5 failures (Keycloak realm),iam,PR.AA-03,8.5,partial,keycloak-iam-lifecycle-lab:scripts/setup_realm.py,Setting verified through the admin API; lockout not triggered in a live login
+C04,TOTP enrolment forced at first login,iam,PR.AA-03,8.5,partial,keycloak-iam-lifecycle-lab:scripts/setup_realm.py,"Configured, not exercised end to end (README limitation)"
+C05,Joiner/mover/leaver reconciliation from an HR file,iam,PR.AA-05,5.16;5.18,implemented,keycloak-iam-lifecycle-lab:scripts/jml.py;keycloak-iam-lifecycle-lab:data/hr_day1.csv;keycloak-iam-lifecycle-lab:data/hr_day2.csv;keycloak-iam-lifecycle-lab:data/hr_day3.csv,Dry-run by default; three sample days
+C06,Guard against an empty or truncated HR export,iam,PR.AA-05,5.18,implemented,keycloak-iam-lifecycle-lab:scripts/jml.py,Refuses to run if the file is empty or would terminate over half the rows
+C07,Append-only audit log of every identity change,iam,PR.PS-04,8.15,partial,keycloak-iam-lifecycle-lab:scripts/jml.py,Written to audit/jml-audit.jsonl; the file is a plain local file with no integrity protection
+C08,Periodic access review report flagging risky accounts,iam,PR.AA-05,5.18,implemented,keycloak-iam-lifecycle-lab:scripts/access_review.py;keycloak-iam-lifecycle-lab:reports/access-review-sample.md,"A report, not an approval workflow"
+C09,"Secrets kept out of Git (.env, generated passwords, audit)",all,PR.AA-01,5.17,implemented,keycloak-iam-lifecycle-lab:.gitignore;keycloak-iam-lifecycle-lab:.env.example;ssh-siem-detection-lab:.gitignore,"Pre-push secret scan was run on each repo; this is a convention, not a scanner in CI"
+C10,Services bound to 127.0.0.1 only,soc,PR.IR-01,8.20,implemented,ssh-siem-detection-lab:docker-compose.yml;keycloak-iam-lifecycle-lab:docker-compose.yml,Elastic and Keycloak are not reachable from other hosts
+C11,Elasticsearch authentication enabled,soc,PR.AA-03,8.5,implemented,ssh-siem-detection-lab:docker-compose.yml,xpack security on; HTTP without TLS
+C12,SSH authentication logs shipped to a SIEM,soc,PR.PS-04,8.15,implemented,ssh-siem-detection-lab:filebeat/filebeat.yml,"Auth log only, no host or network logs"
+C13,"Detection rules mapped to MITRE ATT&CK (brute force, user enumeration, success after failures)",soc,DE.AE-02;DE.CM-01,8.16,implemented,ssh-siem-detection-lab:rules/soclab-ssh-bruteforce.json;ssh-siem-detection-lab:rules/soclab-ssh-user-enum.json;ssh-siem-detection-lab:rules/soclab-ssh-success-after-failures.json,All three fired in the attack scenario; no false alarms in normal use
+C14,Pinned container image versions,iam,ID.AM-02,8.9,partial,keycloak-iam-lifecycle-lab:docker-compose.yml;ebgp-nftables-network-lab:docker-compose.yml,Keycloak and FRR pinned; Elastic version comes from an env variable; no update process
+C15,TLS on service endpoints,all,PR.DS-02,8.24,not implemented,,HTTP only on all labs (documented dev setup)
+C16,Firewall and router logging forwarded to the SIEM,network,DE.CM-01,8.15;8.16,not implemented,,nftables counters exist but no log rule; network logs do not reach Elastic
+C17,Vulnerability scanning of container images,all,ID.RA-01,8.8,not implemented,,No scanner is run against the images
+C18,Backup and restore of lab data,all,PR.DS-11,8.13,not implemented,,Lab data is rebuildable from the repos; no backup of Elastic or Keycloak data
+C19,BGP session authentication (MD5 or TTL) and RPKI,network,PR.IR-01,8.20,not implemented,,Sessions between containers are unauthenticated
+C20,Manager approval workflow for access changes,iam,PR.AA-05,5.18,not implemented,,The JML script acts on the HR file alone

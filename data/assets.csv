@@ -1,0 +1,13 @@
+id,asset,lab,type,description,criticality
+A01,Elasticsearch and Kibana,soc,service,Stores and searches the SSH logs and detection alerts,4
+A02,SSH target container,soc,service,Ubuntu SSH server that receives the test attacks,2
+A03,Filebeat,soc,service,Ships auth logs from the target to Elasticsearch,3
+A04,Attacker container (hydra),soc,tool,On-demand brute-force tool and wordlists,2
+A05,Keycloak server,iam,service,Identity provider in dev mode on localhost with an embedded database,4
+A06,Realm acme-lab and HR CSV files,iam,data,Test users groups and roles plus sample HR data (no real people),3
+A07,Admin and user credentials (.env and .lab-users.local),iam,secret,Keycloak admin password and generated test user passwords kept out of Git,5
+A08,FRR routers (r-hq r-isp r-br),network,service,eBGP routing between three ASes with prefix filters,4
+A09,nftables firewall,network,service,Default-deny zone policy between users servers dmz and branch,5
+A10,Public GitHub repositories,all,data,Source and documentation of all three labs,3
+A11,IAM audit log (JSONL),iam,data,Record of every change the reconciliation script makes,3
+A12,Docker host (laptop),all,platform,Runs every lab container,5
